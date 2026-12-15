@@ -4,7 +4,8 @@
   "gen-colours-red-yellow-blue-green",
   "bingo",
   "gen-fruits-apple-grapes-mango-strawberry",
-  "rock-a-bye-baby"
+  "rock-a-bye-baby",
+  "gen-sounds-cat-dog-horse-sheep"
  ],
  "history": [
   {
@@ -52,6 +53,18 @@
    "seconds": 25.8,
    "rounds": 1,
    "pictures": 10
+  },
+  {
+   "date": "2026-12-15",
+   "id": "gen-sounds-cat-dog-horse-sheep",
+   "topic": "animals",
+   "voice": "en-US-JennyNeural",
+   "tts": "edge-tts",
+   "images": "pollinations+procedural",
+   "style": "soft watercolor storybook illustration, lots of detail",
+   "seconds": 45.5,
+   "rounds": 1,
+   "pictures": 12
   }
  ]
 }
