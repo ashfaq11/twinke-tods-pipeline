@@ -1,0 +1,42 @@
+name: Daily rhyme Short
+on:
+  schedule:
+    - cron: "30 3 * * *"   # 09:00 IST every day
+  workflow_dispatch:        # Actions tab -> Run workflow
+    inputs:
+      rhyme:
+        description: "Optional rhyme id from content/rhymes.json (blank = next new song)"
+        required: false
+permissions:
+  contents: write           # commit state.json so songs and tracks don't repeat
+concurrency: daily-short
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: System packages
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg espeak-ng fonts-dejavu-core fonts-noto-color-emoji
+      - run: pip install -r requirements.txt
+      - name: Make video (uploads only if YouTube secrets exist)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          RHYME: ${{ github.event.inputs.rhyme }}
+        run: python -m tots.main --upload ${RHYME:+--rhyme "$RHYME"}
+      - name: Save state
+        if: ${{ github.event.inputs.rhyme == '' }}
+        run: |
+          git config user.name "twinkle-bot"
+          git config user.email "twinkle-bot@users.noreply.github.com"
+          git add state.json
+          git commit -m "Made $(date +%F)" || echo "nothing to commit"
+          git push
+      - uses: actions/upload-artifact@v4
+        with: { name: twinkle-tots-video, path: out/, retention-days: 30 }
