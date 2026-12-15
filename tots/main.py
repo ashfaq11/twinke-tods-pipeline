@@ -150,13 +150,20 @@ def main():
                 "- Add background music in the upload screen (YouTube Audio Library), kept low under the voice\n")
 
     entry = {"date": str(dt.date.today()), "id": song["id"], "topic": song.get("topic", "classic"), **info}
-    if a.upload and not os.environ.get("YT_REFRESH_TOKEN"):
+    if a.upload and not all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
         print("No YouTube secrets set: skipping upload, video is ready to download.")
         a.upload = False
     if a.upload:
         from . import upload
-        entry["video_id"] = upload.upload(mp4, meta, privacy=a.privacy)
-        print("Uploaded: https://youtube.com/shorts/" + entry["video_id"])
+        try:
+            entry["video_id"] = upload.upload(mp4, meta, privacy=a.privacy)
+            msg = "Uploaded: https://youtube.com/shorts/" + entry["video_id"]
+        except Exception as e:  # keep the video; you can upload it by hand
+            msg = f"YouTube upload failed ({type(e).__name__}): {str(e)[:300]}. The video is still in Artifacts."
+            print("::warning::" + msg)
+        print(msg)
+        if summary:
+            open(summary, "a").write(f"**{msg}**\n")
     if not a.rhyme:
         state["used"].append(song["id"])
         state["history"].append(entry)

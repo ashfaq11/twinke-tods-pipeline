@@ -10,6 +10,7 @@ import io
 import json
 import os
 import random
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -50,28 +51,50 @@ def _save(data, out):
     _cover(Image.open(io.BytesIO(data)).convert("RGB")).save(out, quality=95)
 
 
+_last_call = [0.0]
+GAP = 46  # anonymous free tier: 1 image every 45 s per network
+
+
+def _retry_after(e, body):
+    try:
+        return int(e.headers.get("Retry-After"))
+    except (TypeError, ValueError):
+        m = re.search(rb"[Rr]etry after (\d+)", body)
+        return int(m.group(1)) if m else GAP
+
+
 def pollinations(prompt, seed, out):
-    q = urllib.parse.quote(prompt)
+    q = urllib.parse.quote(prompt[:900])
+    seed = seed % 2_000_000_000  # API rejects seeds above 32-bit
     tok = os.environ.get("POLLINATIONS_TOKEN")
-    urls = ([f"https://gen.pollinations.ai/image/{q}?width={W}&height={H}&seed={seed}&model=flux&nologo=true"] if tok else []) + \
-           [f"https://image.pollinations.ai/prompt/{q}?width={W}&height={H}&seed={seed}&model=flux&nologo=true&referrer=twinkle-tots"]
-    headers = {"User-Agent": "twinkle-tots-pipeline/1.1"}
+    params = f"width=768&height=1344&seed={seed}&model=flux"
+    urls = ([f"https://gen.pollinations.ai/image/{q}?{params}&nologo=true"] if tok else []) + \
+           [f"https://image.pollinations.ai/prompt/{q}?{params}", f"https://image.pollinations.ai/prompt/{q}"]
+    headers = {"User-Agent": "twinkle-tots-pipeline/1.2"}
     if tok:
         headers["Authorization"] = "Bearer " + tok
     for url in urls:
         host = url.split("/")[2]
-        for attempt in range(2):
+        for attempt in range(3):
+            if not tok:  # pace anonymous calls
+                wait = GAP - (time.time() - _last_call[0])
+                if wait > 0:
+                    time.sleep(wait)
+            _last_call[0] = time.time()
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=180) as r:
                     _save(r.read(), out)
                 return True
             except urllib.error.HTTPError as e:
-                _note(f"pollinations {host}: HTTP {e.code} {e.read()[:150]!r}")
-                if e.code in (401, 402, 403):
-                    break
+                body = e.read()
+                _note(f"pollinations {host}: HTTP {e.code} {body[:400]!r}")
+                if e.code in (402, 429):
+                    time.sleep(_retry_after(e, body) + 2)
+                    continue
+                break  # 400/401/403: try the next URL form
             except Exception as e:
                 _note(f"pollinations {host}: {e}")
-            time.sleep(10 * (attempt + 1))
+                time.sleep(10)
     return False
 
 
@@ -80,7 +103,7 @@ def huggingface(prompt, seed, out):
     if not tok:
         return False
     url = "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell"
-    body = json.dumps({"inputs": prompt, "parameters": {"width": 768, "height": 1344, "seed": seed}}).encode()
+    body = json.dumps({"inputs": prompt, "parameters": {"width": 768, "height": 1344, "seed": seed % 2_000_000_000}}).encode()
     for _ in range(2):
         try:
             req = urllib.request.Request(url, data=body, headers={"Authorization": "Bearer " + tok,
@@ -188,25 +211,32 @@ def sprites_for(song, seed):
     return out
 
 
+MAX_AI = 12  # free tier is slow (1 picture / 45 s), so make 12 and reuse them with different zoom/pan
+
+
 def make_scenes(song, n, seed, tmp, use_ai=True):
     """Return (list of {"path", "sprites"}, source names, style)."""
     r = random.Random(seed)
     style = r.choice(STYLES)
     hints = song.get("scenes") or [song["title"]]
     night = any(w in " ".join(song["lines"]).lower() for w in ("star", "night", "moon", "sleep"))
-    scenes, sources = [], set()
+    scenes, sources, ai_pics = [], set(), []
     providers = [pollinations, huggingface] if use_ai else []
     for i in range(n):
         p = f"{tmp}/scene{i}.jpg"
-        prompt = f"{hints[i % len(hints)]}, {BUSY[(i + seed) % len(BUSY)]}, {style}, {SAFE}"
         got = None
-        for prov in list(providers):
-            if prov(prompt, seed * 100 + i, p):
-                got = prov.__name__
-                break
-            providers.remove(prov)  # down: stop retrying it for later scenes
+        if i < MAX_AI:
+            prompt = f"{hints[i % len(hints)]}, {BUSY[(i + seed) % len(BUSY)]}, {style}, {SAFE}"
+            for prov in list(providers):
+                if prov(prompt, seed * 100 + i, p):
+                    got = prov.__name__
+                    ai_pics.append(p)
+                    break
+                providers.remove(prov)  # gave up after retries: skip it for later scenes
+        elif ai_pics:
+            p, got = ai_pics[i % len(ai_pics)], "reused"
         if got:
-            sources.add(got)
+            sources.add(got if got != "reused" else "pollinations" if "pollinations" in sources else "huggingface")
             scenes.append({"path": p, "sprites": []})
         else:
             sources.add("procedural")

@@ -37,7 +37,7 @@ jobs:
           RHYME: ${{ github.event.inputs.rhyme }}
         run: python -m tots.main --upload ${RHYME:+--rhyme "$RHYME"}
       - name: Save state
-        if: ${{ github.event.inputs.rhyme == '' }}
+        if: ${{ success() && github.event.inputs.rhyme == '' }}
         run: |
           git config user.name "twinkle-bot"
           git config user.email "twinkle-bot@users.noreply.github.com"
@@ -45,4 +45,5 @@ jobs:
           git commit -m "Made $(date +%F)" || echo "nothing to commit"
           git push
       - uses: actions/upload-artifact@v4
+        if: always()
         with: { name: twinkle-tots-video, path: out/, retention-days: 30 }
