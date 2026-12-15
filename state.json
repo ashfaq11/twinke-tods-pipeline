@@ -2,7 +2,8 @@
  "used": [
   "twinkle-twinkle",
   "gen-colours-red-yellow-blue-green",
-  "bingo"
+  "bingo",
+  "gen-fruits-apple-grapes-mango-strawberry"
  ],
  "history": [
   {
@@ -26,6 +27,18 @@
    "images": "procedural",
    "style": "paper cut-out craft style, layered paper, playful",
    "seconds": 20.2
+  },
+  {
+   "date": "2026-12-15",
+   "id": "gen-fruits-apple-grapes-mango-strawberry",
+   "topic": "fruits",
+   "voice": "en-IN-NeerjaNeural",
+   "tts": "edge-tts",
+   "images": "pollinations+procedural",
+   "style": "paper cut-out craft style, layered paper, playful",
+   "seconds": 81.1,
+   "rounds": 2,
+   "pictures": 23
   }
  ]
 }
