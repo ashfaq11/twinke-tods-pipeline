@@ -5,8 +5,9 @@ Every day at 09:00 IST (or whenever you press **Run workflow**) GitHub Actions m
 - **Song**: alternates 34 classic public-domain rhymes (`content/rhymes.json`) with original learning songs from templates (colours, counting, animal sounds, shapes, fruits, vehicles, phonics). `state.json` stops repeats.
 - **Voice**: edge-tts neural voices read the lyrics (free, no key), voice rotates; falls back to espeak-ng.
 - **Music**: none. Add a YouTube Audio Library track when you upload.
-- **Pictures**: Pollinations.ai (free, no key), art style rotates; falls back to locally drawn cartoon scenes.
-- **Video**: ffmpeg slow zoom/pan, crossfades, big sing-along karaoke captions, title card.
+- **Length**: about 90 seconds by default (intro, the rhyme sung several rounds, goodbye). Change it with the *seconds* box on Run workflow (max 170).
+- **Pictures**: a new picture for every line (up to 30), busy scenes with kids, toys and animals. From Pollinations.ai, then Hugging Face, then locally drawn cartoon scenes with bouncing kids, toys and animals.
+- **Video**: full HD 1080x1920, smooth zoom and pan, crossfades, pop-in sing-along karaoke captions, high-quality encode.
 
 ## Setup (once)
 1. Create a **private** GitHub repo and push this folder.
@@ -34,6 +35,9 @@ Not needed. If you ever want it, add repo secrets `YT_CLIENT_ID`, `YT_CLIENT_SEC
 
 ## Notes
 - **Monetization risk**: YouTube's *inauthentic content* policy (mass-produced/repetitive AI slideshows) can block YPP approval, and made-for-kids videos have no comments and lower ad rates. Hand-picking which videos to post and adding your own touches helps.
-- If images get rate-limited, add a free `POLLINATIONS_TOKEN` secret from pollinations.ai.
+- **Better pictures**: if the run summary says the picture service refused, add one free token as a repo secret (Settings → Secrets and variables → Actions):
+  - `POLLINATIONS_TOKEN`: sign up free at enter.pollinations.ai and create a key, or
+  - `HF_TOKEN`: free Hugging Face account → Settings → Access Tokens → new token (Read; tick "Make calls to Inference Providers").
+  Without either, the video uses the locally drawn cartoon scenes.
 - Change schedule: `cron` in `.github/workflows/daily.yml` (UTC; `30 3` = 09:00 IST).
 - Add rhymes: append to `content/rhymes.json`.

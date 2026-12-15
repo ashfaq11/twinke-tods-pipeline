@@ -68,26 +68,50 @@ def write_wav(path, a):
         w.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes())
 
 
-def make(song, seed, out_dir, use_ai=True):
+def sung_lines(song, rounds):
+    seq = [f"Hello friends! Let's sing {song['title']}!"]
+    for r in range(rounds):
+        if r:
+            seq.append(["Let's sing it again!", "One more time, everybody!", "Sing it with me!",
+                        "Clap along this time!", "Last time, let's sing loud!"][(r - 1) % 5])
+        seq += song["lines"]
+    seq.append("Yay! Great singing! See you next time on Twinkle Tots TV!")
+    return seq
+
+
+def make(song, seed, out_dir, use_ai=True, target=90):
     tmp = tempfile.mkdtemp(prefix="tots-")
     try:
         v = random.Random(seed).choice(voice.VOICES)
-        sung = [song["title"] + "!"] + song["lines"] + ["Bye bye! See you next time on Twinkle Tots TV!"]
-        vocal, times, engine = voice.build_vocal(sung, v, tmp)
-        dur = len(vocal) / voice.SR
+        est_round = len(song["lines"]) * 2.9
+        rounds = max(1, min(6, round((min(target, 170) - 8) / est_round)))
+        while True:
+            sung = sung_lines(song, rounds)
+            vocal, times, engine = voice.build_vocal(sung, v, tmp)
+            dur = len(vocal) / voice.SR
+            if dur <= 175 or rounds == 1:  # Shorts must stay under 3 minutes
+                break
+            rounds -= 1
         audio = vocal / (np.max(np.abs(vocal)) + 1e-6) * 0.9  # voice only; add music in YouTube when uploading
-        wav = f"{tmp}/mix.wav"
+        wav = f"{tmp}/voice.wav"
         write_wav(wav, audio)
-        n_scenes = max(3, min(5, (len(song["lines"]) + 2) // 3))
-        pics, img_src, style = images.make_scenes(song, n_scenes, seed, tmp, use_ai=use_ai)
+
+        # one picture per sung line (max 30), new pictures every round
+        n = min(len(sung), 30)
+        groups = [list(range(len(sung)))[i * len(sung) // n:(i + 1) * len(sung) // n] for i in range(n)]
+        starts = [0.0] + [times[g[0]][0] - 0.25 for g in groups[1:]]
+        bounds = [(starts[i], starts[i + 1] if i + 1 < n else dur) for i in range(n)]
+        scenes, img_src, style = images.make_scenes(song, n, seed, tmp, use_ai=use_ai)
+
         ass = f"{tmp}/lyrics.ass"
-        # captions for the lyric lines only (title gets its own big card)
-        render.write_ass(ass, song["title"], song["lines"], times[1:-1], dur, seed)
+        render.write_ass(ass, song["title"], [(l, a, b) for l, (a, b) in zip(sung, times)], dur, seed)
         os.makedirs(out_dir, exist_ok=True)
         mp4 = os.path.join(out_dir, f"{dt.date.today()}-{song['id']}.mp4")
-        render.render(pics, wav, ass, dur, mp4, seed, fontsdir=FONTS if os.path.isdir(FONTS) else None)
-        shutil.copy(pics[0], mp4.replace(".mp4", "-cover.jpg"))
-        info = {"voice": v, "tts": engine, "images": img_src, "style": style, "seconds": round(dur, 1)}
+        render.render(scenes, bounds, wav, ass, dur, mp4, seed, fontsdir=FONTS if os.path.isdir(FONTS) else None,
+                      preset=os.environ.get("X264_PRESET", "slow"))
+        shutil.copy(scenes[min(1, n - 1)]["path"], mp4.replace(".mp4", "-cover.jpg"))
+        info = {"voice": v, "tts": engine, "images": img_src, "style": style, "seconds": round(dur, 1),
+                "rounds": rounds, "pictures": n}
         return mp4, info
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -100,13 +124,22 @@ def main():
     ap.add_argument("--no-ai", action="store_true", help="draw scenes locally instead of Pollinations")
     ap.add_argument("--privacy", default=os.environ.get("YT_PRIVACY", "public"))
     ap.add_argument("--out", default=os.path.join(ROOT, "out"))
+    ap.add_argument("--seconds", type=int, default=int(os.environ.get("TARGET_SECONDS") or 90),
+                    help="target length, 20-170 (Shorts limit is 3 min)")
     a = ap.parse_args()
 
     state = load_state()
     seed = int(dt.datetime.now().strftime("%Y%m%d%H")) + len(state["history"]) * 7919
     song = pick_song(state, seed, a.rhyme)
     print("Song:", song["id"])
-    mp4, info = make(song, seed, a.out, use_ai=not a.no_ai)
+    mp4, info = make(song, seed, a.out, use_ai=not a.no_ai, target=a.seconds)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a") as f:
+            f.write(f"### {song['title']}\n{info}\n\n")
+            if images.ERRORS:
+                f.write("**Picture service problems (local cartoon pictures were used where they failed):**\n\n" +
+                        "\n".join(f"- `{e}`" for e in images.ERRORS[:10]) + "\n")
     meta = metadata(song)
     print("Made:", mp4, info)
     json.dump(meta, open(mp4.replace(".mp4", ".json"), "w"), indent=1, ensure_ascii=False)

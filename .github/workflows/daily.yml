@@ -7,13 +7,17 @@ on:
       rhyme:
         description: "Optional rhyme id from content/rhymes.json (blank = next new song)"
         required: false
+      seconds:
+        description: "Target length in seconds (20-170; Shorts limit is 3 min)"
+        required: false
+        default: "90"
 permissions:
   contents: write           # commit state.json so songs and tracks don't repeat
 concurrency: daily-short
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,6 +32,8 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          TARGET_SECONDS: ${{ github.event.inputs.seconds || '90' }}
           RHYME: ${{ github.event.inputs.rhyme }}
         run: python -m tots.main --upload ${RHYME:+--rhyme "$RHYME"}
       - name: Save state

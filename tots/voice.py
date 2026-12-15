@@ -47,11 +47,13 @@ def say(text, out_wav, voice, tmp, rate="-12%", pitch="+8Hz"):
 def build_vocal(lines, voice, tmp, gap=0.45, lead=1.2, tail=1.5):
     """Speak every line; return (audio array, [(start, end), ...], engine)."""
     parts, times, t, engine = [np.zeros(int(lead * SR), np.float32)], [], lead, None
+    cache = {}
     for i, line in enumerate(lines):
-        p = f"{tmp}/l{i}.wav"
-        engine = say(line, p, voice, tmp)
-        a = read_wav(p)
-        a = _trim(a)
+        if line not in cache:  # repeated rounds reuse the same recording
+            p = f"{tmp}/l{len(cache)}.wav"
+            engine = say(line, p, voice, tmp)
+            cache[line] = _trim(read_wav(p))
+        a = cache[line]
         times.append((t, t + len(a) / SR))
         parts += [a, np.zeros(int(gap * SR), np.float32)]
         t += len(a) / SR + gap
