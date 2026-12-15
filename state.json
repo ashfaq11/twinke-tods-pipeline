@@ -3,7 +3,8 @@
   "twinkle-twinkle",
   "gen-colours-red-yellow-blue-green",
   "bingo",
-  "gen-fruits-apple-grapes-mango-strawberry"
+  "gen-fruits-apple-grapes-mango-strawberry",
+  "rock-a-bye-baby"
  ],
  "history": [
   {
@@ -39,6 +40,18 @@
    "seconds": 81.1,
    "rounds": 2,
    "pictures": 23
+  },
+  {
+   "date": "2026-12-15",
+   "id": "rock-a-bye-baby",
+   "topic": "classic",
+   "voice": "en-US-JennyNeural",
+   "tts": "edge-tts",
+   "images": "pollinations",
+   "style": "soft watercolor storybook illustration, lots of detail",
+   "seconds": 25.8,
+   "rounds": 1,
+   "pictures": 10
   }
  ]
 }
