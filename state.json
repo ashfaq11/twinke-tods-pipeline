@@ -6,7 +6,8 @@
   "gen-fruits-apple-grapes-mango-strawberry",
   "rock-a-bye-baby",
   "gen-sounds-cat-dog-horse-sheep",
-  "one-two-buckle-my-shoe"
+  "one-two-buckle-my-shoe",
+  "gen-shapes-heart-square-star"
  ],
  "history": [
   {
@@ -78,6 +79,18 @@
    "seconds": 29.4,
    "rounds": 1,
    "pictures": 7
+  },
+  {
+   "date": "2026-12-15",
+   "id": "gen-shapes-heart-square-star",
+   "topic": "shapes",
+   "voice": "en-IN-NeerjaNeural",
+   "tts": "edge-tts",
+   "images": "pollinations",
+   "style": "paper cut-out craft style, layered paper, playful",
+   "seconds": 49.0,
+   "rounds": 1,
+   "pictures": 12
   }
  ]
 }
