@@ -7,7 +7,8 @@
   "rock-a-bye-baby",
   "gen-sounds-cat-dog-horse-sheep",
   "one-two-buckle-my-shoe",
-  "gen-shapes-heart-square-star"
+  "gen-shapes-heart-square-star",
+  "if-youre-happy"
  ],
  "history": [
   {
@@ -91,6 +92,18 @@
    "seconds": 49.0,
    "rounds": 1,
    "pictures": 12
+  },
+  {
+   "date": "2026-12-16",
+   "id": "if-youre-happy",
+   "topic": "classic",
+   "voice": "en-US-JennyNeural",
+   "tts": "edge-tts",
+   "images": "procedural",
+   "style": "soft watercolor storybook illustration, lots of detail",
+   "seconds": 98.1,
+   "rounds": 4,
+   "pictures": 30
   }
  ]
 }
