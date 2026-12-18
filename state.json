@@ -10,7 +10,8 @@
   "gen-shapes-heart-square-star",
   "if-youre-happy",
   "gen-fruits-apple-banana-kiwi-mango",
-  "this-old-man"
+  "this-old-man",
+  "gen-count-cow"
  ],
  "history": [
   {
@@ -128,6 +129,18 @@
    "images": "pollinations+procedural",
    "style": "paper cut-out craft style, layered paper, playful",
    "seconds": 91.6,
+   "rounds": 3,
+   "pictures": 30
+  },
+  {
+   "date": "2026-12-18",
+   "id": "gen-count-cow",
+   "topic": "numbers",
+   "voice": "en-GB-MaisieNeural",
+   "tts": "edge-tts",
+   "images": "pollinations",
+   "style": "flat vector children's book illustration, bright saturated colours",
+   "seconds": 100.4,
    "rounds": 3,
    "pictures": 30
   }
