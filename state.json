@@ -11,7 +11,8 @@
   "if-youre-happy",
   "gen-fruits-apple-banana-kiwi-mango",
   "this-old-man",
-  "gen-count-cow"
+  "gen-count-cow",
+  "little-bo-peep"
  ],
  "history": [
   {
@@ -142,6 +143,18 @@
    "style": "flat vector children's book illustration, bright saturated colours",
    "seconds": 100.4,
    "rounds": 3,
+   "pictures": 30
+  },
+  {
+   "date": "2026-12-19",
+   "id": "little-bo-peep",
+   "topic": "classic",
+   "voice": "en-IN-NeerjaNeural",
+   "tts": "edge-tts",
+   "images": "pollinations+procedural",
+   "style": "paper cut-out craft style, layered paper, playful",
+   "seconds": 90.3,
+   "rounds": 6,
    "pictures": 30
   }
  ]
