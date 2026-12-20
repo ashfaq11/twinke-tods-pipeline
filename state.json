@@ -12,7 +12,8 @@
   "gen-fruits-apple-banana-kiwi-mango",
   "this-old-man",
   "gen-count-cow",
-  "little-bo-peep"
+  "little-bo-peep",
+  "gen-shapes-rectangle-star-triangle"
  ],
  "history": [
   {
@@ -155,6 +156,18 @@
    "style": "paper cut-out craft style, layered paper, playful",
    "seconds": 90.3,
    "rounds": 6,
+   "pictures": 30
+  },
+  {
+   "date": "2026-12-20",
+   "id": "gen-shapes-rectangle-star-triangle",
+   "topic": "shapes",
+   "voice": "en-IN-NeerjaNeural",
+   "tts": "edge-tts",
+   "images": "procedural",
+   "style": "paper cut-out craft style, layered paper, playful",
+   "seconds": 119.0,
+   "rounds": 3,
    "pictures": 30
   }
  ]
