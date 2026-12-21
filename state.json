@@ -13,7 +13,8 @@
   "this-old-man",
   "gen-count-cow",
   "little-bo-peep",
-  "gen-shapes-rectangle-star-triangle"
+  "gen-shapes-rectangle-star-triangle",
+  "baa-baa-black-sheep"
  ],
  "history": [
   {
@@ -168,6 +169,18 @@
    "style": "paper cut-out craft style, layered paper, playful",
    "seconds": 119.0,
    "rounds": 3,
+   "pictures": 30
+  },
+  {
+   "date": "2026-12-21",
+   "id": "baa-baa-black-sheep",
+   "topic": "classic",
+   "voice": "en-US-AnaNeural",
+   "tts": "edge-tts",
+   "images": "pollinations+procedural",
+   "style": "cute 3D Pixar-style cartoon render, soft lighting, vibrant colours",
+   "seconds": 86.3,
+   "rounds": 4,
    "pictures": 30
   }
  ]
