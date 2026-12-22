@@ -14,7 +14,8 @@
   "gen-count-cow",
   "little-bo-peep",
   "gen-shapes-rectangle-star-triangle",
-  "baa-baa-black-sheep"
+  "baa-baa-black-sheep",
+  "gen-colours-pink-orange-blue-red"
  ],
  "history": [
   {
@@ -181,6 +182,18 @@
    "style": "cute 3D Pixar-style cartoon render, soft lighting, vibrant colours",
    "seconds": 86.3,
    "rounds": 4,
+   "pictures": 30
+  },
+  {
+   "date": "2026-12-22",
+   "id": "gen-colours-pink-orange-blue-red",
+   "topic": "colours",
+   "voice": "en-US-AnaNeural",
+   "tts": "edge-tts",
+   "images": "pollinations+procedural",
+   "style": "cute 3D Pixar-style cartoon render, soft lighting, vibrant colours",
+   "seconds": 111.3,
+   "rounds": 3,
    "pictures": 30
   }
  ]
