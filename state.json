@@ -15,7 +15,8 @@
   "little-bo-peep",
   "gen-shapes-rectangle-star-triangle",
   "baa-baa-black-sheep",
-  "gen-colours-pink-orange-blue-red"
+  "gen-colours-pink-orange-blue-red",
+  "mulberry-bush"
  ],
  "history": [
   {
@@ -194,6 +195,18 @@
    "style": "cute 3D Pixar-style cartoon render, soft lighting, vibrant colours",
    "seconds": 111.3,
    "rounds": 3,
+   "pictures": 30
+  },
+  {
+   "date": "2026-12-23",
+   "id": "mulberry-bush",
+   "topic": "classic",
+   "voice": "en-IN-NeerjaNeural",
+   "tts": "edge-tts",
+   "images": "procedural",
+   "style": "colourful kids cartoon, cheerful, detailed background",
+   "seconds": 105.3,
+   "rounds": 4,
    "pictures": 30
   }
  ]
