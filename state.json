@@ -16,7 +16,8 @@
   "gen-shapes-rectangle-star-triangle",
   "baa-baa-black-sheep",
   "gen-colours-pink-orange-blue-red",
-  "mulberry-bush"
+  "mulberry-bush",
+  "gen-abc-STUV"
  ],
  "history": [
   {
@@ -207,6 +208,18 @@
    "style": "colourful kids cartoon, cheerful, detailed background",
    "seconds": 105.3,
    "rounds": 4,
+   "pictures": 30
+  },
+  {
+   "date": "2026-12-24",
+   "id": "gen-abc-STUV",
+   "topic": "letters",
+   "voice": "en-US-AriaNeural",
+   "tts": "edge-tts",
+   "images": "pollinations+procedural",
+   "style": "colourful kids cartoon, cheerful, detailed background",
+   "seconds": 105.5,
+   "rounds": 3,
    "pictures": 30
   }
  ]
