@@ -18,7 +18,8 @@
   "gen-colours-pink-orange-blue-red",
   "mulberry-bush",
   "gen-abc-STUV",
-  "hush-little-baby"
+  "hush-little-baby",
+  "gen-vehicles-bus-car-fire truck-train"
  ],
  "history": [
   {
@@ -233,6 +234,18 @@
    "style": "colourful kids cartoon, cheerful, detailed background",
    "seconds": 99.5,
    "rounds": 5,
+   "pictures": 30
+  },
+  {
+   "date": "2026-12-26",
+   "id": "gen-vehicles-bus-car-fire truck-train",
+   "topic": "vehicles",
+   "voice": "en-US-AnaNeural",
+   "tts": "edge-tts",
+   "images": "pollinations",
+   "style": "colourful kids cartoon, cheerful, detailed background",
+   "seconds": 140.6,
+   "rounds": 3,
    "pictures": 30
   }
  ]
