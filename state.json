@@ -19,7 +19,8 @@
   "mulberry-bush",
   "gen-abc-STUV",
   "hush-little-baby",
-  "gen-vehicles-bus-car-fire truck-train"
+  "gen-vehicles-bus-car-fire truck-train",
+  "rain-rain-go-away"
  ],
  "history": [
   {
@@ -246,6 +247,18 @@
    "style": "colourful kids cartoon, cheerful, detailed background",
    "seconds": 140.6,
    "rounds": 3,
+   "pictures": 30
+  },
+  {
+   "date": "2026-12-27",
+   "id": "rain-rain-go-away",
+   "topic": "classic",
+   "voice": "en-US-JennyNeural",
+   "tts": "edge-tts",
+   "images": "pollinations+procedural",
+   "style": "soft watercolor storybook illustration, lots of detail",
+   "seconds": 82.0,
+   "rounds": 5,
    "pictures": 30
   }
  ]
