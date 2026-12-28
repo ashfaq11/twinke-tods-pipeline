@@ -20,7 +20,8 @@
   "gen-abc-STUV",
   "hush-little-baby",
   "gen-vehicles-bus-car-fire truck-train",
-  "rain-rain-go-away"
+  "rain-rain-go-away",
+  "gen-count-horse"
  ],
  "history": [
   {
@@ -259,6 +260,18 @@
    "style": "soft watercolor storybook illustration, lots of detail",
    "seconds": 82.0,
    "rounds": 5,
+   "pictures": 30
+  },
+  {
+   "date": "2026-12-28",
+   "id": "gen-count-horse",
+   "topic": "numbers",
+   "voice": "en-GB-MaisieNeural",
+   "tts": "edge-tts",
+   "images": "pollinations+procedural",
+   "style": "flat vector children's book illustration, bright saturated colours",
+   "seconds": 103.6,
+   "rounds": 3,
    "pictures": 30
   }
  ]
