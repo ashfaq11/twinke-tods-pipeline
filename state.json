@@ -21,7 +21,8 @@
   "hush-little-baby",
   "gen-vehicles-bus-car-fire truck-train",
   "rain-rain-go-away",
-  "gen-count-horse"
+  "gen-count-horse",
+  "hey-diddle-diddle"
  ],
  "history": [
   {
@@ -272,6 +273,18 @@
    "style": "flat vector children's book illustration, bright saturated colours",
    "seconds": 103.6,
    "rounds": 3,
+   "pictures": 30
+  },
+  {
+   "date": "2026-12-30",
+   "id": "hey-diddle-diddle",
+   "topic": "classic",
+   "voice": "en-GB-MaisieNeural",
+   "tts": "edge-tts",
+   "images": "pollinations+procedural",
+   "style": "flat vector children's book illustration, bright saturated colours",
+   "seconds": 81.1,
+   "rounds": 5,
    "pictures": 30
   }
  ]
