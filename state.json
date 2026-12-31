@@ -22,7 +22,8 @@
   "gen-vehicles-bus-car-fire truck-train",
   "rain-rain-go-away",
   "gen-count-horse",
-  "hey-diddle-diddle"
+  "hey-diddle-diddle",
+  "gen-abc-JKLM"
  ],
  "history": [
   {
@@ -285,6 +286,18 @@
    "style": "flat vector children's book illustration, bright saturated colours",
    "seconds": 81.1,
    "rounds": 5,
+   "pictures": 30
+  },
+  {
+   "date": "2026-12-31",
+   "id": "gen-abc-JKLM",
+   "topic": "letters",
+   "voice": "en-US-JennyNeural",
+   "tts": "edge-tts",
+   "images": "pollinations",
+   "style": "soft watercolor storybook illustration, lots of detail",
+   "seconds": 98.6,
+   "rounds": 3,
    "pictures": 30
   }
  ]
